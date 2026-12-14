@@ -2,10 +2,11 @@
 
 import { useState } from 'react'
 import { SessionData } from '@/app/page'
+import SchemaModal from '@/components/SchemaModal'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { ChevronRight, Table2, Clock, Hash, Settings, X, Sun, Moon, LogOut } from 'lucide-react'
+import { Table2, Clock, Hash, Settings, X, Sun, Moon, LogOut } from 'lucide-react'
 
 interface Props {
   session: SessionData | null
@@ -13,7 +14,7 @@ interface Props {
 }
 
 export default function Sidebar({ session, onSignOut }: Props) {
-  const [schemaOpen, setSchemaOpen] = useState(false)
+  const [schemaModalOpen, setSchemaModalOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
 
@@ -84,21 +85,24 @@ export default function Sidebar({ session, onSignOut }: Props) {
 
             <div className="space-y-1.5">
               <button
-                onClick={() => setSchemaOpen(!schemaOpen)}
-                className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors w-full"
+                onClick={() => setSchemaModalOpen(true)}
+                className="flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-xs text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground w-full"
               >
-                <ChevronRight className={`w-3 h-3 transition-transform ${schemaOpen ? 'rotate-90' : ''}`} />
                 <span>Schema</span>
+                <Table2 className="w-3 h-3" />
               </button>
-              {schemaOpen && (
-                <pre className="text-xs text-muted-foreground whitespace-pre-wrap bg-muted/30 border rounded-md p-2.5 overflow-auto max-h-80 leading-relaxed font-mono">
-                  {session.schema}
-                </pre>
-              )}
             </div>
 
           </div>
         </ScrollArea>
+      )}
+
+      {session && (
+        <SchemaModal
+          schema={session.schema}
+          isOpen={schemaModalOpen}
+          onClose={() => setSchemaModalOpen(false)}
+        />
       )}
 
       {/* settings button */}
